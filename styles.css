@@ -1,0 +1,381 @@
+:root {
+    --bg-page: #181a1c;
+    --bg-sheet: #232629;
+    --bg-sheet-elevated: #2a2e32;
+    --ink-silver: #cfd4da;
+    --ink-silver-bright: #e6eaee;
+    --ink-silver-muted: #8e969e;
+    --border-graphite: #3c4147;
+    --font-display: 'Anton', Impact, sans-serif;
+    --font-condensed: 'Oswald', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-page);
+    color: var(--ink-silver);
+    font-family: var(--font-body);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px;
+}
+
+/* Barra de controles superiores */
+.top-controls {
+    width: 100%;
+    max-width: 1320px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.nav-buttons button {
+    background: var(--bg-sheet);
+    border: 1px solid var(--border-graphite);
+    color: var(--ink-silver);
+    font-family: var(--font-condensed);
+    font-size: 0.9rem;
+    padding: 4px 12px;
+    cursor: pointer;
+    letter-spacing: 0.6px;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-buttons button:hover {
+    background: var(--ink-silver-bright);
+    border-color: var(--ink-silver-bright);
+    color: var(--bg-page);
+}
+
+.sync-status {
+    font-size: 0.75rem;
+    color: var(--ink-silver-muted);
+    font-family: var(--font-condensed);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+/* Layout principal en 2 secciones separadas */
+.planner-layout {
+    width: 100%;
+    max-width: 1320px;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.card {
+    background-color: var(--bg-sheet);
+    border: 1px solid var(--border-graphite);
+    padding: 26px 28px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* =========================================
+   SECCIÓN IZQUIERDA: CALENDARIO
+   ========================================= */
+.calendar-section {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 18px;
+    align-items: stretch;
+}
+
+.month-sidebar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.year-text {
+    font-family: var(--font-condensed);
+    font-weight: 500;
+    font-size: 1.85rem;
+    letter-spacing: 2px;
+    color: var(--ink-silver-muted);
+    margin-bottom: 12px;
+}
+
+.month-vertical {
+    font-family: var(--font-display);
+    font-size: 4.8rem;
+    line-height: 0.9;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    user-select: none;
+    margin: auto 0;
+    color: var(--ink-silver-bright);
+}
+
+.calendar-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.weekdays-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-family: var(--font-condensed);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.8px;
+    color: var(--ink-silver-muted);
+    padding-bottom: 8px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border-top: 1px solid var(--border-graphite);
+    border-left: 1px solid var(--border-graphite);
+    flex: 1;
+}
+
+.day-cell {
+    border-right: 1px solid var(--border-graphite);
+    border-bottom: 1px solid var(--border-graphite);
+    min-height: 105px;
+    padding: 5px 6px;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-sheet);
+    transition: background-color 0.12s ease;
+}
+
+.day-cell:not(.empty):hover {
+    background: var(--bg-sheet-elevated);
+}
+
+.day-cell.empty {
+    background-color: #1e2023;
+}
+
+.day-cell.today {
+    background-color: #30353b;
+    box-shadow: inset 0 0 0 1px var(--ink-silver);
+}
+
+.day-number {
+    font-family: var(--font-condensed);
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--ink-silver-bright);
+    margin-bottom: 4px;
+}
+
+.day-note {
+    width: 100%;
+    flex: 1;
+    border: none;
+    resize: none;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    line-height: 1.25;
+    background: transparent;
+    color: var(--ink-silver);
+    outline: none;
+}
+
+.day-note::placeholder {
+    color: var(--ink-silver-muted);
+}
+
+/* =========================================
+   SECCIÓN DERECHA: TO DO + NOTES
+   ========================================= */
+.side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.section-label {
+    font-family: var(--font-condensed);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+    color: var(--ink-silver-bright);
+}
+
+.todo-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Botón cuadrado en tinta plateada */
+.todo-check {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    border: 1.5px solid var(--ink-silver);
+    background-color: var(--bg-page);
+    cursor: pointer;
+    position: relative;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.todo-check:disabled {
+    border-color: var(--border-graphite);
+    background-color: #1c1e21;
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.todo-check:checked {
+    background-color: var(--ink-silver-bright);
+    border-color: var(--ink-silver-bright);
+}
+
+.todo-check:checked::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 1px;
+    width: 4px;
+    height: 8px;
+    border: solid var(--bg-page);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.todo-num {
+    font-family: var(--font-condensed);
+    font-size: 0.8rem;
+    font-weight: 700;
+    width: 16px;
+    color: var(--ink-silver-muted);
+    user-select: none;
+}
+
+.todo-input {
+    flex: 1;
+    border: none;
+    border-bottom: 1px solid var(--border-graphite);
+    font-family: var(--font-body);
+    font-size: 0.84rem;
+    padding: 2px 4px;
+    outline: none;
+    background: transparent;
+    color: var(--ink-silver-bright);
+    transition: border-color 0.15s ease;
+}
+
+.todo-input:focus {
+    border-bottom-color: var(--ink-silver-bright);
+}
+
+.todo-item.done .todo-input {
+    text-decoration: line-through;
+    color: var(--ink-silver-muted);
+}
+
+.notes-box {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+#notes-area {
+    width: 100%;
+    flex: 1;
+    min-height: 220px;
+    border: 1px solid var(--border-graphite);
+    background-color: var(--bg-page);
+    padding: 10px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--ink-silver);
+    resize: vertical;
+    outline: none;
+}
+
+#notes-area:focus {
+    border-color: var(--ink-silver);
+}
+
+#notes-area::placeholder {
+    color: var(--ink-silver-muted);
+}
+
+/* =========================================
+   ADAPTACIÓN PARA PANTALLAS MEDIANAS Y CELULAR
+   ========================================= */
+@media (max-width: 1024px) {
+    .planner-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 8px;
+    }
+
+    .card {
+        padding: 16px 14px;
+    }
+
+    .calendar-section {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .month-sidebar {
+        flex-direction: row-reverse;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--border-graphite);
+        padding-bottom: 6px;
+    }
+
+    .month-vertical {
+        writing-mode: horizontal-tb;
+        transform: none;
+        font-size: 2.3rem;
+        margin: 0;
+    }
+
+    .year-text {
+        font-size: 1.4rem;
+        margin: 0;
+    }
+
+    .day-cell {
+        min-height: 68px;
+        padding: 3px;
+    }
+
+    .day-note {
+        font-size: 0.68rem;
+    }
+}

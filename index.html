@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planificador Mensual Minimalista</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <nav class="top-controls">
+        <div class="nav-buttons">
+            <button id="prev-month" title="Mes anterior">◀</button>
+            <button id="today-btn">HOY</button>
+            <button id="next-month" title="Mes siguiente">▶</button>
+        </div>
+        <span id="sync-status" class="sync-status">Sincronizado</span>
+    </nav>
+
+    <main class="planner-layout">
+        <!-- SECCIÓN IZQUIERDA (APARTADA): Calendario -->
+        <section class="card calendar-section">
+            <div class="month-sidebar">
+                <span id="year-display" class="year-text">2026</span>
+                <h1 id="month-display" class="month-vertical">OCTUBRE</h1>
+            </div>
+
+            <div class="calendar-wrapper">
+                <div class="weekdays-header">
+                    <div>LUN</div>
+                    <div>MAR</div>
+                    <div>MIE</div>
+                    <div>JUE</div>
+                    <div>VIE</div>
+                    <div>SAB</div>
+                    <div>DOM</div>
+                </div>
+                <div id="calendar-grid" class="calendar-grid">
+                    <!-- Los días se generan dinámicamente con app.js -->
+                </div>
+            </div>
+            
+        </section>
+
+        <!-- SECCIÓN DERECHA: TO DO + NOTES -->
+        <aside class="side-panel">
+            <section class="card todo-box">
+                <h2 class="section-label">TO DO</h2>
+                <ol class="todo-list" id="todo-list">
+                    <!-- 10 líneas generadas por app.js -->
+                </ol>
+            </section>
+
+            <section class="card notes-box">
+                <h2 class="section-label">NOTES</h2>
+                <textarea id="notes-area" placeholder="Escribe tus notas aquí..."></textarea>
+            </section>
+        </aside>
+    </main>
+
+
+    <script src="app.js"></script>
+</body>
+</html 
